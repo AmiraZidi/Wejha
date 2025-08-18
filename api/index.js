@@ -8,6 +8,7 @@ db_connect();
 
 app.use(express.json());
 app.use(cors());
+app.get("/", (req, res) => res.send("Express on Vercel"));
 app.use("/suggestion", require("./routes/suggestion"));
 app.use("/participant", require("./routes/participant"));
 app.use("/challenge", require("./routes/challenge"));

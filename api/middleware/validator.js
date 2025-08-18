@@ -2,7 +2,7 @@ const { check, validationResult } = require("express-validator");
 
 exports.registerRules = () => [
   check("name", "name is required").notEmpty(),
-  check("lastname", "lastname is required").notEmpty(),
+  check("last_name", "lastname is required").notEmpty(),
   check("email", "name is required").notEmpty(),
   check("email", "check email again").isEmail(),
   check("password", "password is required").isLength({

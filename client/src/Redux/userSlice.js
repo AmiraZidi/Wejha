@@ -7,7 +7,7 @@ export const userRegister = createAsyncThunk(
   async (user, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        "https://wejha.vercel.app/user/register",
+        "http://localhost:5000/user/register",
         user
       );
       return response.data;
@@ -23,7 +23,7 @@ export const userLogin = createAsyncThunk(
   async (user, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        "https://wejha.vercel.app/user/login",
+        "http://localhost:5000/user/login",
         user
       );
       return response.data;
@@ -39,7 +39,7 @@ export const forgotPassword = createAsyncThunk(
   async (email, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        "https://wejha.vercel.app/api/auth/forgot-password",
+        "http://localhost:5000/api/auth/forgot-password",
         { email }
       );
       return response.data.message; // Returning only success message
@@ -56,7 +56,7 @@ export const userCurrent = createAsyncThunk(
   "user/current",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get("https://wejha.vercel.app/user/current", {
+      const response = await axios.get("http://localhost:5000/user/current", {
         headers: { Authorization: localStorage.getItem("token") },
       });
       return response.data;
@@ -72,7 +72,7 @@ export const editUser = createAsyncThunk(
   async ({ id, editprofil }, { rejectWithValue }) => {
     try {
       const response = await axios.put(
-        `https://wejha.vercel.app/user/${id}`,
+        `http://localhost:5000/user/${id}`,
         editprofil
       );
       return response.data;
@@ -85,7 +85,7 @@ export const editUser = createAsyncThunk(
 // ✅ get all users
 export const getuser = createAsyncThunk("user/get", async () => {
   try {
-    const response = await axios.get("https://wejha.vercel.app/user/");
+    const response = await axios.get("http://localhost:5000/user/");
     return response;
   } catch (error) {
     console.log(error);
@@ -94,7 +94,7 @@ export const getuser = createAsyncThunk("user/get", async () => {
 
 export const deleteuser = createAsyncThunk("user/delete", async (id) => {
   try {
-    let result = axios.delete(`https://wejha.vercel.app/user/${id}`);
+    let result = axios.delete(`http://localhost:5000/user/${id}`);
     return result;
   } catch (error) {
     console.log(error);

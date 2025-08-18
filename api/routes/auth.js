@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const crypto = require("crypto");
 const sendResetEmail = require("../utils/sendResetEmail"); // Import du fichier d'envoi d'email
-const User = require("../models/User");
+const User = require("../models/user");
 
 router.post("/forgot-password", async (req, res) => {
   try {

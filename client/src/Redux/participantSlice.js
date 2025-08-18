@@ -3,7 +3,7 @@ import axios from "axios";
 
 export const getparticipant = createAsyncThunk("participant/get", (async) => {
   try {
-    let result = axios.get("https://wejha.vercel.app/participant/");
+    let result = axios.get("http://localhost:5000/participant/");
     return result;
   } catch (error) {
     console.log(error);
@@ -14,7 +14,7 @@ export const addparticipant = createAsyncThunk(
   "participant/add",
   async (newparticipant) => {
     try {
-      let result = axios.post("https://wejha.vercel.app/participant/add", newparticipant);
+      let result = axios.post("http://localhost:5000/participant/add", newparticipant);
       return result;
     } catch (error) {
       console.log(error);
@@ -24,7 +24,7 @@ export const addparticipant = createAsyncThunk(
 
 export const deleteparticipant = createAsyncThunk("participant/delete", async (id) => {
   try {
-    let result = axios.delete(`https://wejha.vercel.app/participant/${id}`);
+    let result = axios.delete(`http://localhost:5000/participant/${id}`);
     return result;
   } catch (error) {
     console.log(error);
@@ -33,7 +33,7 @@ export const deleteparticipant = createAsyncThunk("participant/delete", async (i
 
 export const editparticipant = createAsyncThunk("participant/edit", async ({id, edited}) => {
   try {
-    let result = axios.put(`https://wejha.vercel.app/participant/${id}`, edited);
+    let result = axios.put(`http://localhost:5000/participant/${id}`, edited);
     return result;
   } catch (error) {
     console.log(error);
