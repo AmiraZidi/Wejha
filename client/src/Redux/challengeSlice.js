@@ -62,10 +62,11 @@ export const challengeSlice = createSlice({
     builder
       .addCase(getchallenge.pending, (state) => {
         state.status = "pending";
+        state.error = null;
       })
       .addCase(getchallenge.fulfilled, (state, action) => {
         state.status = "success";
-        state.challengeList = action.payload.data.challenges;
+        state.challengeList = action.payload?.data.challenges;
       })
       .addCase(getchallenge.rejected, (state) => {
         state.status = "fail";
@@ -73,9 +74,11 @@ export const challengeSlice = createSlice({
 
       .addCase(addchallenge.pending, (state) => {
         state.status = "pending";
+        state.error = null;
       })
       .addCase(addchallenge.fulfilled, (state, action) => {
         state.status = "success";
+        state.user = action.payload.newchallenge;
       })
       .addCase(addchallenge.rejected, (state) => {
         state.status = "fail";
@@ -83,18 +86,21 @@ export const challengeSlice = createSlice({
 
       .addCase(deletechallenge.pending, (state) => {
         state.status = "pending";
+        state.error = null;
       })
-      .addCase(deletechallenge.fulfilled, (state, action) => {
+      .addCase(deletechallenge.fulfilled, (state) => {
         state.status = "success";
       })
       .addCase(deletechallenge.rejected, (state) => {
         state.status = "fail";
+      
       })
 
       .addCase(editchallenge.pending, (state) => {
         state.status = "pending";
+        state.error = null;
       })
-      .addCase(editchallenge.fulfilled, (state, action) => {
+      .addCase(editchallenge.fulfilled, (state) => {
         state.status = "success";
       })
       .addCase(editchallenge.rejected, (state) => {

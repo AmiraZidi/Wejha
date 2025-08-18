@@ -53,10 +53,11 @@ export const participantSlice = createSlice({
     builder
       .addCase(getparticipant.pending, (state) => {
         state.status = "pending";
+        state.error = null;
       })
       .addCase(getparticipant.fulfilled, (state, action) => {
         state.status = "success";
-        state.participantList = action.payload.data.participants;
+        state.participantList = action.payload?.data.participants;
       })
       .addCase(getparticipant.rejected, (state) => {
         state.status = "fail";
@@ -65,7 +66,7 @@ export const participantSlice = createSlice({
       .addCase(addparticipant.pending, (state) => {
         state.status = "pending";
       })
-      .addCase(addparticipant.fulfilled, (state, action) => {
+      .addCase(addparticipant.fulfilled, (state) => {
         state.status = "success";
       })
       .addCase(addparticipant.rejected, (state) => {
@@ -75,7 +76,7 @@ export const participantSlice = createSlice({
       .addCase(deleteparticipant.pending, (state) => {
         state.status = "pending";
       })
-      .addCase(deleteparticipant.fulfilled, (state, action) => {
+      .addCase(deleteparticipant.fulfilled, (state) => {
         state.status = "success";
       })
       .addCase(deleteparticipant.rejected, (state) => {
@@ -84,8 +85,9 @@ export const participantSlice = createSlice({
 
       .addCase(editparticipant.pending, (state) => {
         state.status = "pending";
+        state.error = null;
       })
-      .addCase(editparticipant.fulfilled, (state, action) => {
+      .addCase(editparticipant.fulfilled, (state) => {
         state.status = "success";
       })
       .addCase(editparticipant.rejected, (state) => {
