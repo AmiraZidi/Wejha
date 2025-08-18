@@ -3,7 +3,7 @@ import axios from "axios";
 
 export const getchallenge = createAsyncThunk("challenge/get", (async) => {
   try {
-    let result = axios.get("https://wejha.vercel.app:5000/challenge/");
+    let result = axios.get("https://wejha.vercel.app/challenge/");
     return result;
   } catch (error) {
     console.log(error);
@@ -15,7 +15,7 @@ export const addchallenge = createAsyncThunk(
   async (newchallenge) => {
     try {
       let result = axios.post(
-        "https://wejha.vercel.app:5000/challenge/add",
+        "https://wejha.vercel.app/challenge/add",
         newchallenge
       );
       return result;
@@ -29,7 +29,7 @@ export const deletechallenge = createAsyncThunk(
   "challenge/delete",
   async (id) => {
     try {
-      let result = axios.delete(`https://wejha.vercel.app:5000/challenge/${id}`);
+      let result = axios.delete(`https://wejha.vercel.app/challenge/${id}`);
       return result;
     } catch (error) {
       console.log(error);
@@ -41,7 +41,7 @@ export const editchallenge = createAsyncThunk(
   "challenge/edit",
   async ({ id, newprog }) => {
     try {
-      let result = axios.put(`https://wejha.vercel.app:5000/challenge/${id}`, newprog);
+      let result = axios.put(`https://wejha.vercel.app/challenge/${id}`, newprog);
       return result;
     } catch (error) {
       console.log(error);

@@ -3,7 +3,7 @@ import axios from "axios";
 
 export const getvote = createAsyncThunk("vote/get", (async) => {
   try {
-    let result = axios.get("https://wejha.vercel.app:5000/vote/");
+    let result = axios.get("https://wejha.vercel.app/vote/");
     return result;
   } catch (error) {
     console.log(error);
@@ -12,7 +12,7 @@ export const getvote = createAsyncThunk("vote/get", (async) => {
 
 export const addvote = createAsyncThunk("vote/add", async (newvote) => {
   try {
-    let result = axios.post("https://wejha.vercel.app:5000/vote/add", newvote);
+    let result = axios.post("https://wejha.vercel.app/vote/add", newvote);
     return result;
   } catch (error) {
     console.log(error);
@@ -21,7 +21,7 @@ export const addvote = createAsyncThunk("vote/add", async (newvote) => {
 
 export const deletevote = createAsyncThunk("vote/delete", async (id) => {
   try {
-    let result = axios.delete(`https://wejha.vercel.app:5000/vote/${id}`);
+    let result = axios.delete(`https://wejha.vercel.app/vote/${id}`);
     return result;
   } catch (error) {
     console.log(error);
@@ -32,7 +32,7 @@ export const editvote = createAsyncThunk(
   "vote/edit",
   async ({ id, newprog }) => {
     try {
-      let result = axios.put(`https://wejha.vercel.app:5000/vote/${id}`, newprog);
+      let result = axios.put(`https://wejha.vercel.app/vote/${id}`, newprog);
       return result;
     } catch (error) {
       console.log(error);

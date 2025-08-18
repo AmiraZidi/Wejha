@@ -3,10 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "build": "cd client && npm install && npm run build",
     "start": "concurrently \"npm run back\" \"npm run front\"",
     "front": "cd.. && cd client && npm start",
-    "back": "cd client && nodemon index.js"
+    "back": "nodemon index.js"
   },
   "author": "",
   "license": "ISC",
