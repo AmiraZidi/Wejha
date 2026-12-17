@@ -11,7 +11,6 @@ function AddProgram({ ping, setping }) {
   const suggestions = useSelector((state) => state.suggestion.suggestionList);
   const challenge = useSelector((state) => state.challenge.challengeList);
   const { id } = useParams();
-  const user = useSelector((state) => state.user.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 

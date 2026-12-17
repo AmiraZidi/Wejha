@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import "./profil.css";
 import Navbarr from "./Navbarr";
@@ -71,7 +71,7 @@ function Profil({ ping, setping }) {
           <div className="profile-infos">
             <img
               src={user?.profile_photo}
-              alt="Profile Picture"
+              alt="Profile"
               className="profile-pic"
             />
             <div className="profile-info">

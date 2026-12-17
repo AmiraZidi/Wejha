@@ -61,7 +61,7 @@ const Navbarr = () => {
             {user ? (
               <>
                 {" "}
-                {user?.category == "voyageur" ? (
+                {user?.category === "voyageur" ? (
                   <Nav.Link as={Link} to="/add">
                     Add
                   </Nav.Link>

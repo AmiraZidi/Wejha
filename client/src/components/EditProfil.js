@@ -8,7 +8,6 @@ import { editUser } from "../Redux/userSlice";
 import Swal from "sweetalert2";
 
 function EditProfil({ ping, setping }) {
-  const suggestions = useSelector((state) => state.suggestion.suggestionList);
   const user = useSelector((state) => state.user.user);
   const [show, setShow] = useState(false);
   const dispatch = useDispatch();
