@@ -30,8 +30,6 @@ function Editsugg({ sugg, ping, setping }) {
       timer: 1500,
     });
   };
-  // select
-  const [selectedOption] = useState("");
   return (
     <>
       <button className="suggdeletebtn" onClick={() => handleShow(sugg)}>
@@ -126,12 +124,14 @@ function Editsugg({ sugg, ping, setping }) {
               <Form.Label>Budget type</Form.Label>
               <Form.Control
                 as="select"
-                value={selectedOption}
+                value={editedsugg.budget || ""}
                 onChange={(e) =>
                   seteditedsugg({ ...editedsugg, budget: e.target.value })
                 }
               >
-                <option disabled>-- Choose an option --</option>
+                <option value="" disabled>
+                  -- Choose an option --
+                </option>
                 <option value="Student">Student</option>
                 <option value="Backpacker">Backpacker</option>
                 <option value="Economy">Economy</option>

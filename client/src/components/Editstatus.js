@@ -23,8 +23,6 @@ function Editstatus({ ping, setping, trip }) {
       timer: 1500,
     });
   };
-  // select
-  const [selectedOption] = useState("");
   return (
     <>
       <button
@@ -41,7 +39,7 @@ function Editstatus({ ping, setping, trip }) {
         <Modal.Body>
           <Form.Select
             aria-label="Select status"
-            value={selectedOption}
+            value={editedsugg.status || "Pending"}
             onChange={(e) =>
               seteditedsugg({ ...editedsugg, status: e.target.value })
             }
