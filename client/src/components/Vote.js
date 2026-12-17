@@ -54,7 +54,7 @@ function Vote({ ping, setping }) {
           <figure className="overflow-hidden rounded-lg">
             <img
               src={suggest?.img}
-              alt="Trip Image"
+              alt="Trip"
               className="w-full h-auto rounded-lg"
             />
           </figure>

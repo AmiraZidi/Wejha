@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { editsuggestion } from "../Redux/suggestionSlice";
 import Swal from "sweetalert2";
 import Button from "react-bootstrap/Button";
@@ -7,7 +7,6 @@ import Modal from "react-bootstrap/Modal";
 import Form from "react-bootstrap/Form";
 
 function Editstatus({ ping, setping, trip }) {
-  const suggestions = useSelector((state) => state.suggestion.suggestionList);
   const [show, setShow] = useState(false);
   const dispatch = useDispatch();
   const handleClose = () => setShow(false);
@@ -25,16 +24,7 @@ function Editstatus({ ping, setping, trip }) {
     });
   };
   // select
-  const [selectedOption, setSelectedOption] = useState("");
-
-  const handleChange = (event) => {
-    setSelectedOption(event.target.value);
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    alert(`Selected option: ${selectedOption}`);
-  };
+  const [selectedOption] = useState("");
   return (
     <>
       <button

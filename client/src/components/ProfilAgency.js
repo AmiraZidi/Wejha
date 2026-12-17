@@ -44,7 +44,7 @@ function ProfilAgency({ ping, setping }) {
           <div className="profile-infos">
             <img
               src={user?.profile_photo}
-              alt="Profile Picture"
+              alt="Agency profile"
               className="profile-pic"
             />
             <div className="profile-info">

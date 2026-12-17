@@ -28,7 +28,6 @@ import Travelers from "./components/Travelers";
 import Agency from "./components/Agency";
 
 function App() {
-  const isAuth = localStorage.getItem("token");
   const dispatch = useDispatch();
   const [ping, setping] = useState(false);
   useEffect(() => {
@@ -38,7 +37,7 @@ function App() {
     dispatch(getchallenge());
     dispatch(getvote());
     dispatch(getuser());
-  }, [ping]);
+  }, [dispatch, ping]);
   return (
     <div className="App">
       <Routes>

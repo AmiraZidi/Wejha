@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import Navbarr from "./Navbarr";
 import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -10,11 +10,6 @@ function SingleTrip() {
   const challenge = useSelector((state) => state.challenge.challengeList);
   const votes = useSelector((state) => state.vote.voteList);
   const params = useParams();
-  const [isOpen, setIsOpen] = useState(false);
-  const [openIndex, setOpenIndex] = useState(null);
-  const toggleSection = (el) => {
-    setOpenIndex(openIndex === el ? null : el);
-  };
 
   const trip = challenge.find((el) => el._id.toString() === params.id);
   if (!trip) {
@@ -49,7 +44,7 @@ function SingleTrip() {
           <figure className="overflow-hidden rounded-lg">
             <img
               src={suggest?.img}
-              alt="Trip Image"
+              alt="Trip"
               className="w-full h-auto rounded-lg"
             />
           </figure>

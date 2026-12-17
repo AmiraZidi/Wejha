@@ -34,9 +34,6 @@ function SuggestionsTable({ ping, setping }) {
     });
   };
 
-  const members = participants.filter(
-    (el) => el.id_suggestion === suggestions._id
-  );
 
   return (
     <div className="ges-trips">

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { forgotPassword, clearMessage } from "../Redux/userSlice";
+import { forgotPassword } from "../Redux/userSlice";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");

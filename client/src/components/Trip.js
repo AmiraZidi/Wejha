@@ -1,41 +1,30 @@
 import React, { useState } from "react";
 import "./trips.css";
 import { useDispatch, useSelector } from "react-redux";
-import { addparticipant, deleteparticipant } from "../Redux/participantSlice";
-import { addchallenge, deletechallenge } from "../Redux/challengeSlice";
-import { deletesuggestion } from "../Redux/suggestionSlice";
+import { addparticipant } from "../Redux/participantSlice";
+import { addchallenge } from "../Redux/challengeSlice";
 import Swal from "sweetalert2";
 
 function Trip({ suggestion, ping, setping }) {
   const user = useSelector((state) => state.user.user);
-  const suggestions = useSelector((state) => state.suggestion.suggestionList);
   const challenge = useSelector((state) => state.challenge.challengeList);
-  const suggest = suggestions.filter(
-    (el) => el.id_suggestion === suggestion?._id
-  );
   const participants = useSelector(
     (state) => state.participant.participantList
   );
   const dispatch = useDispatch();
-  const [newparticipant, setnewparticipant] = useState({
+  const [newparticipant] = useState({
     id_suggestion: suggestion?._id,
     title_suggestion: suggestion?.Title,
     id_traveler: user?._id,
     name_traveler: user?.name + " " + user?.last_name,
   });
   const myid = user?._id;
-  const [newchallenge, setnewchallenge] = useState({
+  const [newchallenge] = useState({
     id_suggestion: suggestion?._id,
     title_suggestion: suggestion?.Title,
     id_agency: user?._id || myid,
     name_agency: user?.name,
   });
-  const member = participants.find(
-    (p) => p?.id_suggestion === suggestions?._id
-  );
-  const mychallenge = challenge.find(
-    (ch) => ch?.id_suggestion === suggestions?._id
-  );
 
   const suremodal = () => {
     Swal.fire({
@@ -63,7 +52,7 @@ function Trip({ suggestion, ping, setping }) {
   return (
     <div className="t-box tour-box-list">
       <figure>
-        <img src={suggestion?.img} alt="Image" />
+        <img src={suggestion?.img} alt={suggestion?.Title} />
       </figure>
       <div className="tour-content">
         <p className="status">
@@ -92,7 +81,7 @@ function Trip({ suggestion, ping, setping }) {
                 {" "}
                 <img
                   src="http://gfxpartner.com/Frolic/images/icon-date.png"
-                  alt="Image"
+                  alt="Date"
                 />{" "}
                 <small>AVAILABLE</small> <span>{suggestion?.date}</span>{" "}
               </div>
@@ -102,7 +91,7 @@ function Trip({ suggestion, ping, setping }) {
                 {" "}
                 <img
                   src="http://gfxpartner.com/Frolic/images/icon-time.png"
-                  alt="Image"
+                  alt="Duration"
                 />{" "}
                 <small>DURATION</small> <span>{suggestion?.duree}</span>{" "}
               </div>
@@ -112,13 +101,13 @@ function Trip({ suggestion, ping, setping }) {
                 {" "}
                 <img
                   src="http://gfxpartner.com/Frolic/images/icon-tag.png"
-                  alt="Image"
+                  alt="Budget"
                 />{" "}
                 <small>Budget</small> <span>{suggestion?.budget}</span>{" "}
               </div>
             </li>
           </ul>
-          {user?.category == "voyageur" ? (
+          {user?.category === "voyageur" ? (
             <button
               className={`participate ${
                 participants?.some(
@@ -153,7 +142,7 @@ function Trip({ suggestion, ping, setping }) {
                 ? "My Suggestion"
                 : "Participate"}
             </button>
-          ) : user?.category == "agency" ? (
+          ) : user?.category === "agency" ? (
             <button
               className={`participate ${
                 challenge?.some(
